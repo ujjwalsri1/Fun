@@ -1,15 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>I Love You Anushka ❤️</title>
 
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
     * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
-        font-family: 'Comic Sans MS', cursive, sans-serif;
     }
 
     body {
@@ -24,53 +27,59 @@
     .game-container {
         text-align: center;
         color: white;
-        padding: 20px;
+        padding: 30px;
+        max-width: 900px;
     }
 
     h1 {
-        font-size: 3rem;
-        text-shadow: 0 0 25px hotpink;
+        font-family: 'Playfair Display', serif;
+        font-size: 3.8rem;
+        text-shadow: 0 0 30px rgba(255, 20, 147, 0.9);
         animation: glow 2s infinite alternate;
     }
 
     h2 {
-        font-size: 1.8rem;
-        margin-top: 10px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.1rem;
+        margin-top: 15px;
         color: #fff0f6;
         text-shadow: 0 0 15px pink;
     }
 
     @keyframes glow {
-        from { text-shadow: 0 0 10px pink; }
-        to { text-shadow: 0 0 35px red; }
+        from { text-shadow: 0 0 15px pink; }
+        to { text-shadow: 0 0 40px crimson; }
     }
 
     .bouquet {
-        font-size: 9rem;
-        margin: 25px 0;
+        font-size: 10rem;
+        margin: 30px 0;
         cursor: pointer;
-        transition: transform 0.3s;
+        transition: transform 0.3s ease;
     }
 
     .bouquet:hover {
-        transform: scale(1.25) rotate(-5deg);
+        transform: scale(1.25) rotate(-4deg);
     }
 
     .quote {
-        font-size: 1.6rem;
-        margin-top: 10px;
-        min-height: 60px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 2rem;
+        margin-top: 20px;
+        min-height: 70px;
+        font-weight: 500;
     }
 
     .score {
-        margin-top: 15px;
-        font-size: 1.3rem;
+        margin-top: 20px;
+        font-size: 1.7rem;
+        font-family: 'Poppins', sans-serif;
         color: #fff5fa;
     }
 
     .heart {
         position: absolute;
-        font-size: 2.2rem;
+        font-size: 2.4rem;
         animation: floatUp 3s linear forwards;
         pointer-events: none;
     }
@@ -81,22 +90,24 @@
             opacity: 1;
         }
         to {
-            transform: translateY(-350px) scale(1.6);
+            transform: translateY(-380px) scale(1.6);
             opacity: 0;
         }
     }
 
     .btn {
-        margin-top: 20px;
-        padding: 14px 30px;
-        font-size: 1.2rem;
+        margin-top: 30px;
+        padding: 16px 36px;
+        font-size: 1.4rem;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
         border: none;
-        border-radius: 40px;
+        border-radius: 45px;
         background: linear-gradient(45deg, hotpink, crimson);
         color: white;
         cursor: pointer;
-        box-shadow: 0 0 20px pink;
-        transition: transform 0.2s;
+        box-shadow: 0 0 25px rgba(255,105,180,0.9);
+        transition: transform 0.2s ease;
     }
 
     .btn:hover {
@@ -129,7 +140,7 @@
 
     const quotes = [
         "Anushka, you are my everything 😘",
-        "Every heartbeat says I love you 💓",
+        "Every heartbeat whispers I love you 💓",
         "This bouquet is full of my kisses 💋",
         "You make my life magical ✨",
         "Forever yours, Anushka 🌹",
@@ -159,7 +170,7 @@
     }
 
     function surprise() {
-        for (let i = 0; i < 20; i++) {
+        for (let i = 0; i < 22; i++) {
             setTimeout(createHeart, i * 120);
         }
         document.getElementById("quote").innerText =
