@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Love You Anushka ❤️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: radial-gradient(circle at top, #ff758c, #ff7eb3, #fbc2eb);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .game-container {
+        text-align: center;
+        color: white;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 3rem;
+        text-shadow: 0 0 25px hotpink;
+        animation: glow 2s infinite alternate;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+        margin-top: 10px;
+        color: #fff0f6;
+        text-shadow: 0 0 15px pink;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px pink; }
+        to { text-shadow: 0 0 35px red; }
+    }
+
+    .bouquet {
+        font-size: 9rem;
+        margin: 25px 0;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    .bouquet:hover {
+        transform: scale(1.25) rotate(-5deg);
+    }
+
+    .quote {
+        font-size: 1.6rem;
+        margin-top: 10px;
+        min-height: 60px;
+    }
+
+    .score {
+        margin-top: 15px;
+        font-size: 1.3rem;
+        color: #fff5fa;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 2.2rem;
+        animation: floatUp 3s linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-350px) scale(1.6);
+            opacity: 0;
+        }
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 14px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 40px;
+        background: linear-gradient(45deg, hotpink, crimson);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 20px pink;
+        transition: transform 0.2s;
+    }
+
+    .btn:hover {
+        transform: scale(1.15);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="game-container">
+    <h1>I Love You So Much Anushka ❤️🫠🫶🏻🫂</h1>
+    <h2>This one is for u ❤️ 😘</h2>
+
+    <div class="bouquet" onclick="collectLove()">🌹🌹🌹</div>
+
+    <div class="quote" id="quote">
+        Click the roses to collect my love for you 💕
+    </div>
+
+    <div class="score">
+        💖 Love Points for Anushka: <span id="score">0</span>
+    </div>
+
+    <button class="btn" onclick="surprise()">Special Surprise for You 💝</button>
+</div>
+
+<script>
+    let score = 0;
+
+    const quotes = [
+        "Anushka, you are my everything 😘",
+        "Every heartbeat says I love you 💓",
+        "This bouquet is full of my kisses 💋",
+        "You make my life magical ✨",
+        "Forever yours, Anushka 🌹",
+        "You + Me = Endless Love 💞",
+        "I choose you. Always. ❤️"
+    ];
+
+    function collectLove() {
+        score++;
+        document.getElementById("score").innerText = score;
+
+        const quote = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById("quote").innerText = quote;
+
+        createHeart();
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+
+    function surprise() {
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createHeart, i * 120);
+        }
+        document.getElementById("quote").innerText =
+            "Anushka ❤️ this love game has no end… just like my love for you 🫂💘";
+    }
+</script>
+
+</body>
+</html>
